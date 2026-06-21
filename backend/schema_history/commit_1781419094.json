@@ -1,0 +1,63 @@
+{
+    "id": "commit_1781419094",
+    "parent": "commit_1781418959",
+    "timestamp": 1781419094.088444,
+    "message": "Added table string1 via Playground UI panel.",
+    "schema": {
+        "users": {
+            "columns": {
+                "id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": true
+                },
+                "name": {
+                    "type": "TEXT",
+                    "notnull": true,
+                    "default_value": null,
+                    "pk": false
+                },
+                "email": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                },
+                "created_at": {
+                    "type": "TIMESTAMP",
+                    "notnull": false,
+                    "default_value": "CURRENT_TIMESTAMP",
+                    "pk": false
+                }
+            },
+            "indexes": {
+                "sqlite_autoindex_users_1": {
+                    "unique": true
+                }
+            }
+        },
+        "string": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "string1": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}

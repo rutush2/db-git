@@ -1,0 +1,102 @@
+{
+    "id": "commit_1781674610",
+    "parent": "commit_1781674446",
+    "timestamp": 1781674610.4575887,
+    "message": "Added table focus2 via Playground UI panel.",
+    "schema": {
+        "users": {
+            "columns": {
+                "id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": true
+                },
+                "name": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "table1": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "string": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "table2": {
+            "columns": {
+                "table1": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "ruth": {
+            "columns": {
+                "table5": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "table7": {
+            "columns": {
+                "n7": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "focus1": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "focus2": {
+            "columns": {
+                "column1": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}

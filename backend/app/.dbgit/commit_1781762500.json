@@ -1,0 +1,85 @@
+{
+    "id": "commit_1781762500",
+    "parent": "commit_1781762325",
+    "timestamp": 1781762500.1542742,
+    "message": "Added table daily2 via Playground UI panel.",
+    "schema": {
+        "fresh1": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "fresh3": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "data3": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "data4": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "data5": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "daily1": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "daily2": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "id": "commit_1781686717",
+    "parent": "commit_1781686517",
+    "timestamp": 1781686717.5205727,
+    "message": "Added table air2 via Playground UI panel.",
+    "schema": {
+        "fresh4": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "air1": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "air2": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}

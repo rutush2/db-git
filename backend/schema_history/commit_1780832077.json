@@ -1,0 +1,70 @@
+{
+    "id": "commit_1780832077",
+    "parent": "commit_1780831735",
+    "timestamp": 1780832077.8600087,
+    "message": "Initial baseline with users table",
+    "schema": {
+        "users": {
+            "columns": {
+                "id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": true
+                },
+                "username": {
+                    "type": "TEXT",
+                    "notnull": true,
+                    "default_value": null,
+                    "pk": false
+                },
+                "email": {
+                    "type": "TEXT",
+                    "notnull": true,
+                    "default_value": null,
+                    "pk": false
+                },
+                "created_at": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": "CURRENT_TIMESTAMP",
+                    "pk": false
+                }
+            },
+            "indexes": {
+                "sqlite_autoindex_users_1": {
+                    "unique": true
+                }
+            }
+        },
+        "posts": {
+            "columns": {
+                "id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": true
+                },
+                "user_id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                },
+                "title": {
+                    "type": "TEXT",
+                    "notnull": true,
+                    "default_value": null,
+                    "pk": false
+                },
+                "body": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}

@@ -1,0 +1,74 @@
+{
+    "id": "commit_1781420358",
+    "parent": "commit_1781419098",
+    "timestamp": 1781420358.3634555,
+    "message": "Added table test1 via Playground UI panel.",
+    "schema": {
+        "users": {
+            "columns": {
+                "id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": true
+                },
+                "name": {
+                    "type": "TEXT",
+                    "notnull": true,
+                    "default_value": null,
+                    "pk": false
+                },
+                "email": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                },
+                "created_at": {
+                    "type": "TIMESTAMP",
+                    "notnull": false,
+                    "default_value": "CURRENT_TIMESTAMP",
+                    "pk": false
+                }
+            },
+            "indexes": {
+                "sqlite_autoindex_users_1": {
+                    "unique": true
+                }
+            }
+        },
+        "string": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "string1": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        },
+        "test1": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}

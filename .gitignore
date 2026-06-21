@@ -1,0 +1,10 @@
+backend/venv/
+backend/app/target_db.sqlite
+backend/target_db.sqlite
+backend/target_database.db
+backend/vcs_history.json
+frontend/target_database.db
+frontend/vcs_history.json
+**/__pycache__/
+.idea/
+.DS_Store

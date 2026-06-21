@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>DB-Git Version Control Dashboard</title>
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #111827;
+            --bg-input: #1f2937;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-blue: #38bdf8;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --border-color: #374151;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+
+        .logo-area h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-area p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .connecting-badge {
+            background-color: #1e293b;
+            color: var(--accent-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .dashboard-layout-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr 400px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .panel-body {
+            padding: 16px;
+        }
+
+        .scrollable-list-box {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            background-color: rgba(0,0,0,0.15);
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .commit-submission-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-blue);
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: none;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: #000;
+        }
+
+        .btn-secondary {
+            background-color: #374151;
+            color: var(--text-main);
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        .btn-accent-action {
+            background-color: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .btn-accent-action:hover {
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+
+        .matrix-view-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+            min-height: 460px;
+            align-content: start;
+        }
+
+        .table-card-wrapper {
+            background: #1f2937;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .table-header-title {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--accent-blue);
+        }
+
+        .table-columns-body {
+            padding: 8px 12px;
+        }
+
+        .column-data-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 0;
+            font-size: 13px;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+        }
+
+        .column-data-row:last-child {
+            border-bottom: none;
+        }
+
+        .column-name {
+            font-weight: 500;
+        }
+
+        .column-type {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .pk-badge {
+            color: #f59e0b;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: auto;
+        }
+
+        .nn-badge {
+            color: var(--accent-red);
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .sql-code-block-view {
+            background-color: #05070c;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #10b981;
+            height: 180px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            white-space: pre-wrap;
+        }
+
+        .action-control-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-control-row button {
+            flex: 1;
+        }
+
+        .form-group-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .form-inputs-scroll-area {
+            max-height: 160px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .playground-column-entry-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0,0,0,0.1);
+            padding: 6px;
+            border-radius: 4px;
+        }
+
+        .playground-column-entry-row input[type="text"] {
+            padding: 6px 8px;
+            font-size: 13px;
+        }
+
+        .playground-column-entry-row select {
+            padding: 5px 6px;
+            font-size: 12px;
+            width: auto;
+        }
+
+        .playground-column-entry-row label {
+            font-size: 11px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            color: var(--text-muted);
+        }
+
+        .btn-remove-row {
+            background: transparent;
+            padding: 4px;
+        }
+
+        .loading-flash, .empty-notice, .error-notice {
+            font-size: 14px;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .error-notice {
+            color: var(--accent-red);
+        }
+
+        .commit-history-item {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .commit-history-item:hover {
+            background-color: rgba(255,255,255,0.02);
+        }
+
+        .commit-meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .commit-id-tag {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .commit-time-stamp {
+            color: var(--text-muted);
+        }
+
+        .commit-message-text {
+            font-size: 13px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <div class="logo-area">
+            <h1>DB-Git</h1>
+            <p>Schema Version Control Engine</p>
+        </div>
+        <div class="connection-status-wrapper">
+            <span id="connection-indicator" class="connecting-badge">Connected</span>
+        </div>
+    </header>
+
+    <main class="dashboard-layout-grid">
+
+        <section class="panel-card sidebar-vcs-history">
+            <div class="panel-header">
+                <h2>VCS Actions</h2>
+            </div>
+            <div class="panel-body">
+                <form id="vcs-commit-action-form" class="commit-submission-row">
+                    <input type="text" id="commit-message-input-field" placeholder="Enter commit message..." required />
+                    <button type="submit" class="btn-primary">Commit Schema</button>
+                </form>
+                <div class="panel-header" style="padding: 16px 0 8px 0; border-bottom: none;">
+                    <h2>Commit History</h2>
+                </div>
+                <div id="commit-history-tree-container" class="scrollable-list-box" style="margin-top: 0;"></div>
+            </div>
+        </section>
+
+        <section class="panel-card center-live-monitor">
+            <div class="panel-header">
+                <h2>Live DB Structure</h2>
+                <button id="btn-inspect-db" class="btn-primary" style="padding: 8px 14px;">Inspect Target DB</button>
+            </div>
+            <div id="live-db-structure-container" class="panel-body matrix-view-grid"></div>
+        </section>
+
+        <section class="panel-card right-analysis-suite">
+
+            <div class="sub-panel-box schema-diff-analyzer" style="border-bottom: 1px solid var(--border-color);">
+                <div class="panel-header">
+                    <h2>Schema Diff Analyzer</h2>
+                </div>
+                <div class="panel-body">
+                    <pre id="diff-sql-script-preview" class="sql-code-block-view">-- Pick a historic node from tracking tree log to run migration analysis...</pre>
+                </div>
+            </div>
+
+            <div class="sub-panel-box table-playground-factory">
+                <div class="panel-header">
+                    <h2>Schema Playground Form</h2>
+                </div>
+                <div class="panel-body">
+                    <form id="playground-table-factory-form">
+                        <div class="form-group-row">
+                            <input type="text" id="input-playground-table-name" placeholder="New table name..." required />
+                            <button type="button" id="btn-playground-add-column" class="btn-secondary">[+] Add Column</button>
+                        </div>
+                        <div id="playground-columns-input-list-container" class="form-inputs-scroll-area"></div>
+                        <button type="submit" class="btn-accent-action">Apply Structural Changes</button>
+                    </form>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        document.write('<script src="/static/app.js?v=' + Date.now() + '"><\/script>');
+    </script>
+</body>
+</html>

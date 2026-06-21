@@ -1,0 +1,19 @@
+{
+    "id": "commit_1781686292",
+    "parent": null,
+    "timestamp": 1781686292.4181855,
+    "message": "Added table fresh4 via Playground UI panel.",
+    "schema": {
+        "fresh4": {
+            "columns": {
+                "string": {
+                    "type": "STRING",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}

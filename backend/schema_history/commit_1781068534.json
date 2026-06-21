@@ -1,0 +1,25 @@
+{
+    "id": "commit_1781068534",
+    "parent": "commit_1781068512",
+    "timestamp": 1781068534.873673,
+    "message": "Manual schema snapshot",
+    "schema": {
+        "users": {
+            "columns": {
+                "id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": true
+                },
+                "name": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}

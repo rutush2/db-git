@@ -1,0 +1,414 @@
+[
+  {
+    "id": "8",
+    "message": "Added table ruth via Playground UI panel.",
+    "timestamp": "2026-06-15 12:26:04",
+    "schema": {
+      "users": {
+        "columns": {
+          "id": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": true
+          },
+          "name": {
+            "type": "TEXT",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table1": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "string": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table2": {
+        "columns": {
+          "table1": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "ruth": {
+        "columns": {
+          "table5": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      }
+    }
+  },
+  {
+    "id": "7",
+    "message": "Added table table5 via Playground UI panel.",
+    "timestamp": "2026-06-15 08:27:45",
+    "schema": {
+      "users": {
+        "columns": {
+          "id": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": true
+          },
+          "name": {
+            "type": "TEXT",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table1": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "string": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table2": {
+        "columns": {
+          "table1": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table5": {
+        "columns": {
+          "column5": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      }
+    }
+  },
+  {
+    "id": "6",
+    "message": "5",
+    "timestamp": "2026-06-15 08:27:24",
+    "schema": {
+      "users": {
+        "columns": {
+          "id": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": true
+          },
+          "name": {
+            "type": "TEXT",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table1": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "string": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table2": {
+        "columns": {
+          "table1": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      }
+    }
+  },
+  {
+    "id": "5",
+    "message": "Added table table2 via Playground UI panel.",
+    "timestamp": "2026-06-15 08:26:52",
+    "schema": {
+      "users": {
+        "columns": {
+          "id": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": true
+          },
+          "name": {
+            "type": "TEXT",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table1": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "string": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table2": {
+        "columns": {
+          "table1": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      }
+    }
+  },
+  {
+    "id": "4",
+    "message": "Auto Commit 2026-06-15 08:25:40",
+    "timestamp": "2026-06-15 08:25:40",
+    "schema": {
+      "users": {
+        "columns": {
+          "id": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": true
+          },
+          "name": {
+            "type": "TEXT",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table1": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "string": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      }
+    }
+  },
+  {
+    "id": "3",
+    "message": "Added table string via Playground UI panel.",
+    "timestamp": "2026-06-15 08:25:32",
+    "schema": {
+      "users": {
+        "columns": {
+          "id": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": true
+          },
+          "name": {
+            "type": "TEXT",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table1": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "string": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      }
+    }
+  },
+  {
+    "id": "2",
+    "message": "Auto Commit 2026-06-14 13:54:39",
+    "timestamp": "2026-06-14 13:54:39",
+    "schema": {
+      "users": {
+        "columns": {
+          "id": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": true
+          },
+          "name": {
+            "type": "TEXT",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table1": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      }
+    }
+  },
+  {
+    "id": "1",
+    "message": "Added table table1 via Playground UI panel.",
+    "timestamp": "2026-06-14 13:54:29",
+    "schema": {
+      "users": {
+        "columns": {
+          "id": {
+            "type": "INTEGER",
+            "notnull": false,
+            "default_value": null,
+            "pk": true
+          },
+          "name": {
+            "type": "TEXT",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      },
+      "table1": {
+        "columns": {
+          "string": {
+            "type": "STRING",
+            "notnull": false,
+            "default_value": null,
+            "pk": false
+          }
+        },
+        "indexes": {}
+      }
+    }
+  }
+]

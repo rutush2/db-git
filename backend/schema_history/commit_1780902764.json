@@ -1,0 +1,25 @@
+{
+    "id": "commit_1780902764",
+    "parent": "commit_1780900471",
+    "timestamp": 1780902764.9560947,
+    "message": "test2",
+    "schema": {
+        "users": {
+            "columns": {
+                "id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": true
+                },
+                "name": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}

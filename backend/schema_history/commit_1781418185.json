@@ -1,0 +1,41 @@
+{
+    "id": "commit_1781418185",
+    "parent": "commit_1781418133",
+    "timestamp": 1781418185.774205,
+    "message": "Auto Commit 2026-06-14 09:23:05",
+    "schema": {
+        "users": {
+            "columns": {
+                "id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": true
+                },
+                "name": {
+                    "type": "TEXT",
+                    "notnull": true,
+                    "default_value": null,
+                    "pk": false
+                },
+                "email": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                },
+                "created_at": {
+                    "type": "TIMESTAMP",
+                    "notnull": false,
+                    "default_value": "CURRENT_TIMESTAMP",
+                    "pk": false
+                }
+            },
+            "indexes": {
+                "sqlite_autoindex_users_1": {
+                    "unique": true
+                }
+            }
+        }
+    }
+}

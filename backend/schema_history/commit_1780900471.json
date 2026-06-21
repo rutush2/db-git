@@ -1,0 +1,25 @@
+{
+    "id": "commit_1780900471",
+    "parent": "commit_1780900156",
+    "timestamp": 1780900471.261106,
+    "message": "Initial baseline with users table",
+    "schema": {
+        "users": {
+            "columns": {
+                "id": {
+                    "type": "INTEGER",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": true
+                },
+                "name": {
+                    "type": "TEXT",
+                    "notnull": false,
+                    "default_value": null,
+                    "pk": false
+                }
+            },
+            "indexes": {}
+        }
+    }
+}
